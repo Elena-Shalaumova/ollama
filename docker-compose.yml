@@ -1,0 +1,23 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama-service
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ./data:/root/.ollama
+  ollama-cli:
+    build:
+      context: ./services/cli
+    container_name: ollama-cli
+    depends_on:
+      - ollama
+    environment:
+      - OLLAMA_HOST=ollama:11434
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./data:/root/.ollama:ro
+
+volumes: {}
